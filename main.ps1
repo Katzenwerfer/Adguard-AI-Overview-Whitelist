@@ -5,7 +5,7 @@ if (-not (Test-Path -Path '.\.ext\annoyances.txt')) {
 
 $content = Get-Content -Path '.\.ext\annoyances.txt' -Raw
 
-$trimmedContent = $content | Select-String -Pattern 'static const std::initializer_list <param_decl_s> params_to_build[\s\S]+for \( auto& decl : params_to_build \)'
+$trimmedContent = $content | Select-String -Pattern '! Google Search - AI Overview[\s\S]+! https://github\.com/AdguardTeam/AdguardFilters/issues/197075'
 
 $configEntries = $trimmedContent.Matches.Value | Select-String -Pattern '(?:ConfigEntry|Keybind)\s*\([\s\S]+?(?=\),)\),(?=\r\n)' -AllMatches
 
