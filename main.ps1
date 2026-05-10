@@ -1,6 +1,6 @@
 if (-not (Test-Path -Path '.\.ext\config.cpp')) {
     New-Item -Name '.ext' -ItemType Directory | Out-Null
-    & curl.exe -LO --output-dir '.\.ext' 'https://github.com/SpecialKO/SpecialK/raw/refs/heads/main/src/config.cpp'
+    & curl.exe -LO --output-dir '.\.ext' 'https://github.com/AdguardTeam/AdguardFilters/raw/refs/heads/master/AnnoyancesFilter/Other/sections/annoyances.txt'
 }
 
 $content = Get-Content -Path '.\.ext\config.cpp' -Raw
