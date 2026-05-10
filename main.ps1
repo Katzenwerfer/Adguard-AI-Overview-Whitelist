@@ -1,9 +1,9 @@
-if (-not (Test-Path -Path '.\.ext\config.cpp')) {
+if (-not (Test-Path -Path '.\.ext\annoyances.txt')) {
     New-Item -Name '.ext' -ItemType Directory | Out-Null
     & curl.exe -LO --output-dir '.\.ext' 'https://github.com/AdguardTeam/AdguardFilters/raw/refs/heads/master/AnnoyancesFilter/Other/sections/annoyances.txt'
 }
 
-$content = Get-Content -Path '.\.ext\config.cpp' -Raw
+$content = Get-Content -Path '.\.ext\annoyances.txt' -Raw
 
 $trimmedContent = $content | Select-String -Pattern 'static const std::initializer_list <param_decl_s> params_to_build[\s\S]+for \( auto& decl : params_to_build \)'
 
