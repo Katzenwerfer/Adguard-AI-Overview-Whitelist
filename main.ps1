@@ -16,6 +16,15 @@ $networkWhitelist = foreach ($rule in $networkRules.Matches.Value) {
     }
 }
 
+$cosmeticRules = $trimmedContent.Matches.Value | Select-String -Pattern 'google.+?##.+' -AllMatches
+
+$cosmeticWhitelist = foreach ($rule in $cosmeticRules.Matches.Value) {
+    $domain = 'www.google.com'
+    if ($rule -match '##(.+)') {
+        "$domain#@#$($Matches[1])"
+    }
+}
+
 if (Test-Path -Path '.\.out\annoyances.whitelist.txt') {
     Remove-Item -Path '.\.out\annoyances.whitelist.txt'
 }
