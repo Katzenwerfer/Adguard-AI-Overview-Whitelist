@@ -7,26 +7,12 @@ $content = Get-Content -Path '.\.ext\annoyances.txt' -Raw
 
 $trimmedContent = $content | Select-String -Pattern '! Google Search - AI Overview[\s\S]+! https://github\.com/AdguardTeam/AdguardFilters/issues/197075'
 
-$configEntries = $trimmedContent.Matches.Value | Select-String -Pattern '(?:ConfigEntry|Keybind)\s*\([\s\S]+?(?=\),)\),(?=\r\n)' -AllMatches
+$networkRules = $trimmedContent.Matches.Value | Select-String -Pattern '://.+google.+' -AllMatches
 
-$normalizedEntries = foreach ($entry in $configEntries.Matches.Value) {
-    if ($entry -match 'ConfigEntry\s*\(([^,]+),\s*L"([\s\S]+?(?=" ?,)" ?,)\s*([^,]+),\s*L"([^"]+)",\s*L"([^"]+)"\),') {
-        [PSCustomObject]@{
-            Parameter   = $Matches[1] -replace '([^\s]+)(?:\s*([^\s]+))?', '$1$2'
-            Description = $Matches[2] -replace '([^"]+)"(?:\s*L"([^"]+)")?(?:\s*L"([^"]+)")?,', '$1$2$3'
-            IniFile     = $Matches[3]
-            Section     = $Matches[4]
-            Key         = $Matches[5]
-        }
-    }
-    elseif ($entry -match 'Keybind\s*\( ?&([^,]+),\s*L"([\s\S]+?(?=" ?,)" ?,)\s*([^,]+),\s*L"([^"]+)"\),') {
-        [PSCustomObject]@{
-            Parameter   = $Matches[1] -replace '([^\s]+)(?:\s*([^\s]+))?', '$1$2'
-            Description = $Matches[2] -replace '([^"]+)"(?:\s*L"([^"]+)")?(?:\s*L"([^"]+)")?,', '$1$2$3'
-            IniFile     = $Matches[3]
-            Section     = $Matches[4]
-            Key         = $Matches[5]
-        }
+$networkWhitelist = foreach ($rule in $networkRules.Matches.Value) {
+    $domain = 'www.google.com'
+    if ($rule -match 'google\.\*(.+)\?') {
+        "@@||$domain$($Matches[1])`$domain=$domain"
     }
 }
 
@@ -37,4 +23,4 @@ elseif (-not (Test-Path -Path '.\.out')) {
     New-Item -Name '.out' -ItemType Directory | Out-Null
 }
 
-$normalizedEntries | Export-Csv -Path '.\.out\annoyances.whitelist.txt'
+$networkWhitelist | Export-Csv -Path '.\.out\annoyances.whitelist.txt'
