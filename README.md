@@ -1,13 +1,12 @@
-# SpecialK Config Viewer
+# Adguard AI Overview Whitelist
 
-This is an extremely WIP project to fetch and visualize all of Special K's ini parameters
+I was annoyed by one of Adguard's filterlists removing the AI Overview feature in Google search pages. I also didn't want to manually keep up with any changes made that I would have to whitelist.
 
-Currently I've only developed a PowerShell script to:
+This is a project to fetch and generate a whitelist of the Adguard filters responsible for removing Google's AI Overview feature.
 
-1. fetch the [`config.cpp`](https://github.com/SpecialKO/SpecialK/blob/main/src/config.cpp) file
-2. extract data from it
-3. save it into a CSV file
+The PowerShell script does the following:
 
-I plan on eventually doing a web app or an extension for this, though no idea when I'll get to it.
-
-In the meantime, there exists this [Google Spreadsheet](https://docs.google.com/spreadsheets/d/1r48JWZX4z8mgAZ2hssK56rOnP0YBC5TDXseZzmKLbV8/) document to visualize the data, courtesy of strangorth in the SK Discord server.
+1. fetch the [`annoyances.txt`](https://github.com/AdguardTeam/AdguardFilters/raw/refs/heads/master/AnnoyancesFilter/Other/sections/annoyances.txt) file
+2. extract the required filters
+3. modify them into whitelist filters
+4. save them into a file
