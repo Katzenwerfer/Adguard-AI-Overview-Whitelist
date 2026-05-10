@@ -30,11 +30,11 @@ $normalizedEntries = foreach ($entry in $configEntries.Matches.Value) {
     }
 }
 
-if (Test-Path -Path '.\.out\config.csv') {
-    Remove-Item -Path '.\.out\config.csv'
+if (Test-Path -Path '.\.out\annoyances.whitelist.txt') {
+    Remove-Item -Path '.\.out\annoyances.whitelist.txt'
 }
 elseif (-not (Test-Path -Path '.\.out')) {
     New-Item -Name '.out' -ItemType Directory | Out-Null
 }
 
-$normalizedEntries | Export-Csv -Path '.\.out\config.csv'
+$normalizedEntries | Export-Csv -Path '.\.out\annoyances.whitelist.txt'
