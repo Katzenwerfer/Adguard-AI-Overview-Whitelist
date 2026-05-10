@@ -25,6 +25,8 @@ $cosmeticWhitelist = foreach ($rule in $cosmeticRules.Matches.Value) {
     }
 }
 
+$mergedWhitelist = @($networkWhitelist; $cosmeticWhitelist) -join "`r`n"
+
 if (Test-Path -Path '.\.out\annoyances.whitelist.txt') {
     Remove-Item -Path '.\.out\annoyances.whitelist.txt'
 }
@@ -32,4 +34,4 @@ elseif (-not (Test-Path -Path '.\.out')) {
     New-Item -Name '.out' -ItemType Directory | Out-Null
 }
 
-$networkWhitelist | Export-Csv -Path '.\.out\annoyances.whitelist.txt'
+$mergedWhitelist | Set-Content -Path '.\.out\annoyances.whitelist.txt'
